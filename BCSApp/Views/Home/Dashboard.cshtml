@@ -1,0 +1,32 @@
+﻿@model BCSApp.Models.User
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2 class="text-2xl font-bold text-gray-900 mb-4">Welcome, @Model.Username <span class="text-gray-500">(@Model.Role)</span></h2>
+<div class="space-y-4">
+    @if (Model.Role == "Client")
+    {
+        <div class="p-4 bg-white rounded-lg shadow">
+            <p class="text-gray-700">You can create and view your maintenance requests.</p>
+            <div class="mt-3 space-x-2">
+                <a asp-controller="Maintenance" asp-action="Create" class="inline-flex items-center px-4 py-2 bg-brand-orange text-white rounded hover:bg-orange-500"><i class="fas fa-plus mr-2"></i>Create Request</a>
+                <a asp-controller="Maintenance" asp-action="Index" class="inline-flex items-center px-4 py-2 border rounded hover:bg-gray-50"><i class="fas fa-list mr-2"></i>My Requests</a>
+            </div>
+        </div>
+    }
+    @if (Model.Role == "Admin" || Model.Role == "ProjectManager")
+    {
+        <div class="p-4 bg-white rounded-lg shadow">
+            <p class="text-gray-700">You can view and update all maintenance requests.</p>
+            <div class="mt-3">
+                <a asp-controller="Maintenance" asp-action="Index" class="inline-flex items-center px-4 py-2 border rounded hover:bg-gray-50"><i class="fas fa-tools mr-2"></i>All Requests</a>
+            </div>
+        </div>
+    }
+    @if (Model.Role == "Contractor")
+    {
+        <div class="p-4 bg-white rounded-lg shadow">
+            <p class="text-gray-700">You can update task statuses.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,92 @@
+﻿@using Microsoft.AspNetCore.Http
+@using BCSApp.Models
+@using Newtonsoft.Json
+@{
+    var userJson = Context.Session.GetString("User");
+    User currentUser = null;
+    if (!string.IsNullOrEmpty(userJson))
+    {
+        currentUser = JsonConvert.DeserializeObject<User>(userJson);
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BCSApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': '#FF6B35',
+                        'brand-navy': '#1E3A8A',
+                        'brand-blue': '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+    <header>
+        <nav class="bg-white shadow-sm border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <div class="w-10 h-10 bg-brand-orange rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-hard-hat text-white text-lg"></i>
+                            </div>
+                            <a asp-area="" asp-controller="Home" asp-action="Index" class="text-xl font-bold text-brand-navy">BCS</a>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Home" asp-action="Index">Dashboard</a>
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Maintenance" asp-action="Index">Maintenance</a>
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Home" asp-action="Privacy">Documents</a>
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Home" asp-action="Privacy">Messaging</a>
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Home" asp-action="Privacy">Reports</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        @if (currentUser != null)
+                        {
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-brand-navy rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">@currentUser.Username (@currentUser.Role)</span>
+                                <a class="text-gray-500 hover:text-gray-700" asp-area="" asp-controller="Account" asp-action="Logout" title="Logout">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+                            <a class="text-gray-700 hover:text-brand-orange" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-t text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            &copy; 2025 - BCSApp - <a class="text-brand-blue hover:text-brand-orange" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
