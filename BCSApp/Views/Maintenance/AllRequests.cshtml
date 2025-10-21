@@ -20,7 +20,7 @@
         {
             <tr>
                 <td class="px-4 py-2">@r.Id</td>
-                <td class="px-4 py-2">@r.ClientName</td>
+                <td class="px-4 py-2">@(r.Client?.FirstName + " " + r.Client?.LastName)</td>
                 <td class="px-4 py-2">@r.Description</td>
                 <td class="px-4 py-2">@r.Status</td>
                 <td class="px-4 py-2">@r.CreatedAt</td>
